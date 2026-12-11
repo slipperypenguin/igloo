@@ -1,0 +1,8 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/master/schemas/settings-schema.json
+server:
+  logging:
+    files: false   # data dir is an emptyDir; stdout is the log
+    format: text   # JSON is the default when there is no TTY
+  schedule:
+    cron: 0 0 * * *
