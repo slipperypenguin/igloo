@@ -6,13 +6,13 @@ metadata:
   name: igloo-pg
 spec:
   instances: 2
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-minimal-trixie
   primaryUpdateStrategy: unsupervised
   postgresql:
     extensions:
       - name: pgvector
         image:
-          reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-18-trixie
+          reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-19-trixie
     parameters:
       # Connection limits
       max_connections: "200"
@@ -61,6 +61,7 @@ spec:
       isWALArchiver: true
       parameters:
         barmanObjectName: igloo-pg-r2
+        serverName: igloo-pg-pg19
 
   managed:
     roles:
