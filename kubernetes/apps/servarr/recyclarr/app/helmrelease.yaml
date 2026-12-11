@@ -106,8 +106,8 @@ spec:
           - path: /config/recyclarr.yaml
             subPath: recyclarr.yaml
             readOnly: true
-          - path: /config/settings.yaml
-            subPath: settings.yaml
+          - path: /config/settings.yml
+            subPath: settings.yml
             readOnly: true
       tmpfs:
         type: emptyDir
