@@ -69,9 +69,9 @@ spec:
             resources:
               requests:
                 cpu: 5m
-                memory: 36Mi
-              limits:
                 memory: 128Mi
+              limits:
+                memory: 512Mi
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
