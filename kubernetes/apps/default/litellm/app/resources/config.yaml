@@ -65,6 +65,16 @@ model_list:
       extra_body:
         reasoning_effort: none
 
+  # lode judge, deliberately a different model family from the summarizer. A dedicated entry
+  # rather than an alias, so thinking can be off here without changing the shared
+  # huggingface/Qwen/Qwen3.8-27B entry used from Open WebUI.
+  - model_name: lode/judge
+    litellm_params:
+      model: huggingface/Qwen/Qwen3.8-27B:deepinfra
+      api_key: os.environ/HUGGINGFACE_API_KEY
+      extra_body:
+        reasoning_effort: none
+
 router_settings:
   model_group_alias:
     # Compatibility: the lode n8n workflows still request these names.
@@ -74,6 +84,6 @@ router_settings:
     # Role aliases: lode moves to these, so future model swaps are a LiteLLM-only change.
     lode/summarize: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
     lode/classify: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
-    lode/judge: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
+    # lode/judge is its own model entry above.
   # No fallbacks for lode yet. A fallback changes the response's `model`, which lode's
   # parse nodes treat as a hard error, so it would not rescue a run.
