@@ -78,11 +78,6 @@ spec:
                   secretKeyRef:
                     key: MISTRAL_API_KEY
                     name: litellm-secret
-              POOLSIDE_API_KEY:
-                valueFrom:
-                  secretKeyRef:
-                    name: litellm-secret
-                    key: POOLSIDE_API_KEY
             probes:
               liveness:
                 enabled: true

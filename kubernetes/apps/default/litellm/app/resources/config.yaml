@@ -77,10 +77,6 @@ model_list:
 
 router_settings:
   model_group_alias:
-    # Compatibility: the lode n8n workflows still request these names.
-    # Poolside Platform inference shut down on 2026-10-31.
-    poolside/laguna-s-2.1: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
-    poolside/laguna-xs-2.1: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
     # Role aliases: lode moves to these, so future model swaps are a LiteLLM-only change.
     lode/summarize: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
     lode/classify: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
