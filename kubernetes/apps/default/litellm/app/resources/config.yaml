@@ -54,21 +54,26 @@ model_list:
       model: mistral/mistral-small-latest
       api_key: os.environ/MISTRAL_API_KEY
 
-  - model_name: poolside/laguna-s-2.1
+  # lode model. The ":deepinfra" suffix pins the provider on HF's unified /v1 route;
+  # the older huggingface/<provider>/<org>/<model> form hits per-provider routes HF has retired.
+  # reasoning_effort goes through extra_body because LiteLLM's huggingface provider rejects it
+  # as a top-level param. "none" turns thinking off: lode's prompts want JSON, not reasoning.
+  - model_name: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
     litellm_params:
-      model: openai/poolside/laguna-s-2.1
-      api_base: https://inference.poolside.ai/v1
-      api_key: os.environ/POOLSIDE_API_KEY
-
-  - model_name: poolside/laguna-xs-2.1
-    litellm_params:
-      model: openai/poolside/laguna-xs-2.1
-      api_base: https://inference.poolside.ai/v1
-      api_key: os.environ/POOLSIDE_API_KEY
+      model: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214:deepinfra
+      api_key: os.environ/HUGGINGFACE_API_KEY
+      extra_body:
+        reasoning_effort: none
 
 router_settings:
-  fallbacks:
-    - claude-sonnet-5: ["poolside/laguna-s-2.1"]
-    - claude-haiku-4-5: ["poolside/laguna-xs-2.1"]
-    - poolside/laguna-xs-2.1: ["claude-haiku-4-5"]
-    - poolside/laguna-s-2.1: ["claude-sonnet-5"]
+  model_group_alias:
+    # Compatibility: the lode n8n workflows still request these names.
+    # Poolside Platform inference shut down on 2026-10-31.
+    poolside/laguna-s-2.1: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
+    poolside/laguna-xs-2.1: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
+    # Role aliases: lode moves to these, so future model swaps are a LiteLLM-only change.
+    lode/summarize: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
+    lode/classify: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
+    lode/judge: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
+  # No fallbacks for lode yet. A fallback changes the response's `model`, which lode's
+  # parse nodes treat as a hard error, so it would not rescue a run.
