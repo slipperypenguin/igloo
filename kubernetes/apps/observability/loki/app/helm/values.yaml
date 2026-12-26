@@ -64,7 +64,7 @@ test:
 sidecar:
   image:
     repository: ghcr.io/home-operations/k8s-sidecar
-    tag: 2.14.3@sha256:cc81b13164b15474260b8721bb6a63da2212a704fb92b5496091aabae3038487
+    tag: 2.20.0@sha256:311f9109bca31e5986c1d763cb697d91f0fa6d4d033f1040076d9082f41496a7
   enableUniqueFilenames: true
   rules:
     searchNamespace: ALL
